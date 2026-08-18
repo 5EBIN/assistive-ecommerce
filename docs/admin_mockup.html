@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltix Admin — Mockup</title>
+<style>
+  :root{
+    --blue:#0571dc;
+    --blue-dark:#0356a8;
+    --blue-tint:#eaf2fc;
+    --ink:#1d2630;
+    --muted:#6b7785;
+    --faint:#9aa3ae;
+    --line:#e8eaed;
+    --line-soft:#f0f2f5;
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --green:#1ba672;
+    --green-tint:#e4f5ee;
+    --amber:#f5a623;
+    --amber-tint:#fdf3e1;
+    --red:#e23744;
+    --red-tint:#fdeaec;
+    --radius:12px;
+    --shadow:0 1px 3px rgba(20,40,70,.06);
+    --shadow-lg:0 6px 24px rgba(20,40,70,.10);
+    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  input,select{font-family:inherit}
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-thumb{background:#cfd6de;border-radius:5px}
+
+  .app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+
+  /* ---------- sidebar ---------- */
+  .side{background:#0e1c2b;color:#aeb9c5;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+  .brand{display:flex;align-items:center;gap:9px;padding:20px 22px;font-size:21px;font-weight:800;color:#fff;border-bottom:1px solid #1b2c3e}
+  .brand .spark{width:28px;height:28px;background:var(--blue);border-radius:7px;display:grid;place-items:center;font-size:17px}
+  .navgroup{padding:14px 12px;flex:1;overflow-y:auto}
+  .navlabel{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:#5d6e80;padding:12px 12px 6px}
+  .navitem{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;font-size:13.5px;font-weight:500;color:#aeb9c5;cursor:pointer;margin-bottom:2px;transition:.12s}
+  .navitem:hover{background:#17283a;color:#fff}
+  .navitem.active{background:var(--blue);color:#fff;font-weight:600}
+  .navitem .ic{font-size:16px;width:20px;text-align:center}
+  .navitem .pill{margin-left:auto;background:var(--amber);color:#3a2c00;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:10px}
+  .navitem.active .pill{background:#fff;color:var(--blue)}
+  .sidefoot{border-top:1px solid #1b2c3e;padding:14px 12px}
+
+  /* ---------- main ---------- */
+  .main{display:flex;flex-direction:column;min-width:0}
+  .topbar{background:#fff;border-bottom:1px solid var(--line);padding:0 26px;height:62px;display:flex;align-items:center;gap:18px;position:sticky;top:0;z-index:20}
+  .topbar h1{font-size:19px;font-weight:700}
+  .tsearch{flex:1;max-width:420px;display:flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 13px;color:var(--muted);font-size:13px}
+  .tsearch input{border:none;background:none;outline:none;flex:1;font-size:13px;color:var(--ink)}
+  .tright{margin-left:auto;display:flex;align-items:center;gap:16px}
+  .iconbtn{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-size:17px;color:var(--muted);position:relative}
+  .iconbtn:hover{background:var(--bg)}
+  .iconbtn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;background:var(--red);border-radius:50%}
+  .me{display:flex;align-items:center;gap:9px}
+  .me .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#39a0e8);display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+  .me .who{font-size:13px;font-weight:600;line-height:1.2}
+  .me .who small{display:block;color:var(--faint);font-weight:400;font-size:11px}
+
+  .content{padding:24px 26px 60px;overflow-y:auto}
+  .pagehead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+  .pagehead .pt{font-size:22px;font-weight:700}
+  .pagehead .ps{color:var(--muted);font-size:13px;margin-top:2px}
+
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:9px;font-size:13px;font-weight:600;transition:.12s}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{background:var(--bg)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .card-pad{padding:18px 20px}
+  .card-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line-soft)}
+  .card-h h3{font-size:15px;font-weight:700}
+  .card-h a{color:var(--blue);font-size:13px;font-weight:600}
+
+  /* note banner for website-only principle */
+  .note{display:flex;gap:11px;background:var(--blue-tint);border:1px solid #cfe0f5;border-radius:10px;padding:13px 16px;margin-bottom:20px;font-size:13px;color:#1e4467}
+  .note .ni{font-size:17px}
+  .note b{font-weight:700}
+
+  /* ---------- stat cards ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .stat .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .stat .lbl{font-size:12.5px;color:var(--muted);font-weight:500}
+  .stat .scope{font-size:10.5px;color:var(--faint);margin-top:1px}
+  .stat .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px}
+  .stat .val{font-size:26px;font-weight:800;margin-top:12px;letter-spacing:-.5px}
+  .stat .chg{font-size:12px;font-weight:600;margin-top:4px;display:flex;align-items:center;gap:4px}
+  .up{color:var(--green)}.down{color:var(--red)}
+  .ico-b{background:var(--blue-tint);color:var(--blue)}
+  .ico-g{background:var(--green-tint);color:var(--green)}
+  .ico-a{background:var(--amber-tint);color:var(--amber)}
+  .ico-r{background:var(--red-tint);color:var(--red)}
+
+  .grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:20px}
+  .grid2b{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+
+  /* chart */
+  .chartwrap{padding:18px 20px}
+  svg{display:block;width:100%}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-bottom:10px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+  /* donut */
+  .donutbox{display:flex;align-items:center;gap:20px;padding:6px 0}
+  .donut-legend{flex:1;display:flex;flex-direction:column;gap:9px}
+  .dl{display:flex;align-items:center;gap:9px;font-size:13px}
+  .dl .sw{width:10px;height:10px;border-radius:3px}
+  .dl .amt{margin-left:auto;font-weight:700;font-size:12.5px}
+
+  /* catalogue health */
+  .health{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .hcell{background:var(--bg);border:1px solid var(--line-soft);border-radius:10px;padding:13px}
+  .hcell .n{font-size:22px;font-weight:800}
+  .hcell .t{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.3}
+  .hcell.warn .n{color:var(--amber)}
+  .hcell.bad .n{color:var(--red)}
+
+  /* table */
+  .tbl{width:100%;border-collapse:collapse}
+  .tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--faint);font-weight:600;padding:11px 14px;border-bottom:1px solid var(--line-soft)}
+  .tbl td{padding:12px 14px;font-size:13px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl tr:hover td{background:#fafbfc}
+  .prodcell{display:flex;align-items:center;gap:11px}
+  .pthumb{width:42px;height:42px;border-radius:8px;background:var(--bg);border:1px solid var(--line-soft);display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+  .pname{font-weight:600;font-size:13px}
+  .psub{font-size:11.5px;color:var(--faint)}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+  .b-paid{background:var(--green-tint);color:var(--green)}
+  .b-pending{background:var(--amber-tint);color:#b9791a}
+  .b-deliv{background:var(--blue-tint);color:var(--blue)}
+  .b-cancel{background:var(--red-tint);color:var(--red)}
+  .b-flag{background:#eef0f3;color:var(--muted)}
+  .stockedit{display:inline-flex;align-items:center;gap:6px}
+  .stockedit input{width:56px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;font-size:13px;text-align:center;outline:none}
+  .stockedit input:focus{border-color:var(--blue)}
+  .lowstock{color:var(--red);font-weight:700}
+  .rowact{display:flex;gap:6px}
+  .mini{padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--muted)}
+  .mini:hover{background:var(--bg);color:var(--ink)}
+  .mini.danger:hover{background:var(--red-tint);color:var(--red);border-color:#f3c2c7}
+  .toggle{width:38px;height:22px;background:var(--green);border-radius:12px;position:relative;cursor:pointer}
+  .toggle.off{background:#cfd6de}
+  .toggle::after{content:"";position:absolute;top:2px;left:18px;width:18px;height:18px;background:#fff;border-radius:50%;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .toggle.off::after{left:2px}
+
+  /* filter bar */
+  .filterbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+  .filterbar select,.filterbar .fin{border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-size:13px;background:#fff;color:var(--ink);outline:none}
+  .filterbar .fin{display:flex;align-items:center;gap:8px;color:var(--muted)}
+  .filterbar .fin input{border:none;outline:none;font-size:13px}
+  .filterbar .spacer{flex:1}
+
+  /* banners */
+  .zonewrap{margin-bottom:22px}
+  .zonehead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .zonehead h4{font-size:14px;font-weight:700}
+  .zonehead .ztag{font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-tint);padding:3px 9px;border-radius:6px}
+  .zonehead .zmeta{font-size:12px;color:var(--faint)}
+  .bannerrow{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+  .bslide{flex:0 0 auto;width:300px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+  .bslide .bimg{height:96px;background:linear-gradient(105deg,var(--blue),#39a0e8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;text-align:center;padding:0 16px;position:relative}
+  .bslide .bimg.alt{background:linear-gradient(105deg,#0e1c2b,#274b6e)}
+  .bslide .bimg .order{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.25);border-radius:5px;font-size:11px;padding:2px 7px}
+  .bslide .bbody{padding:10px 12px;display:flex;align-items:center;gap:8px}
+  .bslide .btitle{font-size:12.5px;font-weight:600;flex:1}
+  .dropzone{flex:0 0 auto;width:300px;border:2px dashed #c5d2e2;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);background:#fafcff;min-height:142px;cursor:pointer}
+  .dropzone:hover{border-color:var(--blue);background:var(--blue-tint)}
+  .dropzone .plus{font-size:28px;color:var(--blue)}
+  .dropzone .dim{font-size:11px;color:var(--faint);text-align:center;padding:0 14px}
+
+  /* deals / coupons specific */
+  .pricecell b{font-size:13px}
+  .pricecell .strike{color:var(--faint);text-decoration:line-through;font-size:12px;margin-left:5px}
+  .offpct{color:var(--green);font-weight:700;font-size:12px}
+  .code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-weight:700;font-size:13px;background:var(--bg);border:1px dashed var(--line);padding:3px 9px;border-radius:6px}
+  .usebar{width:90px;height:6px;background:#eef1f5;border-radius:4px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:8px}
+  .usebar i{display:block;height:100%;background:var(--blue)}
+
+  /* deferred placeholder */
+  .deferred{border:2px dashed #d4dae2;border-radius:var(--radius);padding:26px;text-align:center;color:var(--faint);background:#fbfcfd}
+  .deferred .dt{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  .deferred .dd{font-size:12.5px;max-width:440px;margin:0 auto}
+
+  .hidden{display:none!important}
+  .page{display:none}
+  .page.active{display:block}
+
+  @media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.grid2,.grid2b{grid-template-columns:1fr}}
+  @media(max-width:760px){.app{grid-template-columns:1fr}.side{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <div class="brand"><span class="spark">⚡</span>Voltix</div>
+    <nav class="navgroup">
+      <div class="navlabel">Overview</div>
+      <div class="navitem active" data-page="dashboard"><span class="ic">▦</span> Dashboard</div>
+
+      <div class="navlabel">Merchandising</div>
+      <div class="navitem" data-page="banners"><span class="ic">🖼️</span> Banners</div>
+      <div class="navitem" data-page="deals"><span class="ic">🏷️</span> Deals</div>
+      <div class="navitem" data-page="coupons"><span class="ic">🎟️</span> Coupons</div>
+
+      <div class="navlabel">Catalogue</div>
+      <div class="navitem" data-page="products"><span class="ic">📦</span> Products</div>
+      <div class="navitem" data-page="inventory"><span class="ic">📊</span> Inventory <span class="pill">3</span></div>
+      <div class="navitem" data-page="categories"><span class="ic">🗂️</span> Categories</div>
+
+      <div class="navlabel">Operations</div>
+      <div class="navitem" data-page="orders"><span class="ic">🧾</span> Orders <span class="pill">5</span></div>
+      <div class="navitem" data-page="reviews"><span class="ic">⭐</span> Reviews</div>
+      <div class="navitem" data-page="customers"><span class="ic">👥</span> Customers</div>
+
+      <div class="navlabel">System</div>
+      <div class="navitem" data-page="settings"><span class="ic">⚙️</span> Settings</div>
+    </nav>
+    <div class="sidefoot">
+      <div class="navitem"><span class="ic">↩︎</span> Back to store</div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <div class="topbar">
+      <h1 id="topTitle">Dashboard</h1>
+      <div class="tsearch">🔍<input placeholder="Search products, orders, customers…"></div>
+      <div class="tright">
+        <button class="iconbtn">🔔<span class="dot"></span></button>
+        <button class="iconbtn">＋</button>
+        <div class="me"><div class="av">ST</div><div class="who">Sebin T.<small>Admin</small></div></div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="page active" id="dashboard">
+        <div class="note"><span class="ni">ℹ️</span><div><b>Website figures only.</b> The main business runs offline and is never entered here. These numbers reflect the website store alone — small by design. Use this to run the website, not to read total business performance.</div></div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="top"><div><div class="lbl">Website Revenue</div><div class="scope">Last 30 days · web orders only</div></div><div class="ico ico-b">₨</div></div>
+            <div class="val">Rs. 4,12,990</div>
+            <div class="chg up">▲ 8% vs last month</div>
+          </div>
+          <div class="stat">
+            <div class="top"><div><div class="lbl">Website Orders</div><div class="scope">Last 30 days</div></div><div class="ico ico-g">🧾</div></div>
+            <div class="val">38</div>
+            <div class="chg up">▲ 5%</div>
+          </div>
+          <div class="stat">
+            <div class="top"><div><div class="lbl">Pending Fulfilment</div><div class="scope">Needs action</div></div><div class="ico ico-a">⏳</div></div>
+            <div class="val">5</div>
+            <div class="chg down">3 delivery requests</div>
+          </div>
+          <div class="stat">
+            <div class="top"><div><div class="lbl">Low Stock</div><div class="scope">At or below threshold</div></div><div class="ico ico-r">⚠️</div></div>
+            <div class="val">3</div>
+            <div class="chg down">▼ needs restock</div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h3>Website Revenue & Orders</h3><a>Last 8 days ▾</a></div>
+            <div class="chartwrap">
+              <div class="legend"><span><i style="background:var(--blue)"></i>Revenue</span><span><i style="background:#bcdcfa"></i>Orders</span></div>
+              <svg viewBox="0 0 640 200" preserveAspectRatio="none" height="200">
+                <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0571dc" stop-opacity=".22"/><stop offset="1" stop-color="#0571dc" stop-opacity="0"/></linearGradient></defs>
+                <line x1="0" y1="160" x2="640" y2="160" stroke="#eef1f5"/><line x1="0" y1="110" x2="640" y2="110" stroke="#eef1f5"/><line x1="0" y1="60" x2="640" y2="60" stroke="#eef1f5"/><line x1="0" y1="10" x2="640" y2="10" stroke="#eef1f5"/>
+                <path d="M0,140 C80,120 120,90 200,100 C280,110 320,60 400,70 C480,80 540,40 640,55 L640,200 L0,200 Z" fill="url(#g1)"/>
+                <path d="M0,140 C80,120 120,90 200,100 C280,110 320,60 400,70 C480,80 540,40 640,55" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+                <path d="M0,170 C90,165 130,150 210,158 C300,166 340,140 420,150 C500,158 560,135 640,145" fill="none" stroke="#bcdcfa" stroke-width="2" stroke-dasharray="4 4"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>Category Mix</h3><a>30 days</a></div>
+            <div class="card-pad">
+              <div class="donutbox">
+                <svg width="120" height="120" viewBox="0 0 42 42">
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#eef1f5" stroke-width="6"/>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--blue)" stroke-width="6" stroke-dasharray="38 62" stroke-dashoffset="25"/>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="#39a0e8" stroke-width="6" stroke-dasharray="26 74" stroke-dashoffset="-13"/>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--green)" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-39"/>
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--amber)" stroke-width="6" stroke-dasharray="16 84" stroke-dashoffset="-59"/>
+                </svg>
+                <div class="donut-legend">
+                  <div class="dl"><span class="sw" style="background:var(--blue)"></span>Air Conditioners<span class="amt">38%</span></div>
+                  <div class="dl"><span class="sw" style="background:#39a0e8"></span>Laptops<span class="amt">26%</span></div>
+                  <div class="dl"><span class="sw" style="background:var(--green)"></span>Televisions<span class="amt">20%</span></div>
+                  <div class="dl"><span class="sw" style="background:var(--amber)"></span>Audio & other<span class="amt">16%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-h"><h3>Catalogue Health</h3><span style="font-size:12px;color:var(--faint)">The dashboard that helps you run the website day to day</span></div>
+          <div class="card-pad">
+            <div class="health">
+              <div class="hcell"><div class="n">42</div><div class="t">Active products</div></div>
+              <div class="hcell warn"><div class="n">6</div><div class="t">Missing a product image</div></div>
+              <div class="hcell warn"><div class="n">4</div><div class="t">Missing MRP</div></div>
+              <div class="hcell bad"><div class="n">3</div><div class="t">On deal with no end date</div></div>
+              <div class="hcell"><div class="n">8</div><div class="t">Flagged bestseller</div></div>
+              <div class="hcell"><div class="n">5</div><div class="t">Flagged featured / new</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="deferred">
+          <div class="dt">Traffic analytics — coming later</div>
+          <div class="dd">Visitors, conversion funnel, and traffic sources need event tracking and meaningful traffic before they mean anything. Space is reserved here; these build once there's traffic worth measuring.</div>
+        </div>
+      </section>
+
+      <!-- ===== BANNERS ===== -->
+      <section class="page" id="banners">
+        <div class="pagehead"><div><div class="pt">Banners</div><div class="ps">Upload images for each homepage zone. Zones with more than one banner rotate as a carousel.</div></div><button class="btn btn-primary">＋ New banner</button></div>
+
+        <div class="zonewrap">
+          <div class="zonehead"><h4>Hero</h4><span class="ztag">position: hero</span><span class="zmeta">2 active · rotates automatically</span></div>
+          <div class="bannerrow">
+            <div class="bslide"><div class="bimg"><span class="order">#1</span>Summer Sale — up to 60% off</div><div class="bbody"><span class="btitle">Summer hero</span><span class="toggle"></span></div></div>
+            <div class="bslide"><div class="bimg alt"><span class="order">#2</span>New Arrivals 2026</div><div class="bbody"><span class="btitle">New arrivals</span><span class="toggle"></span></div></div>
+            <div class="dropzone"><span class="plus">＋</span><span>Upload banner</span><span class="dim">Recommended 1920 × 600 px · JPG/PNG/WebP · &lt; 500 KB</span></div>
+          </div>
+        </div>
+
+        <div class="zonewrap">
+          <div class="zonehead"><h4>Secondary strip</h4><span class="ztag">position: secondary</span><span class="zmeta">1 active · single image, no arrows</span></div>
+          <div class="bannerrow">
+            <div class="bslide"><div class="bimg"><span class="order">#1</span>connectIPS — pay securely</div><div class="bbody"><span class="btitle">Payment promo</span><span class="toggle"></span></div></div>
+            <div class="dropzone"><span class="plus">＋</span><span>Upload banner</span><span class="dim">Recommended 1920 × 400 px · JPG/PNG/WebP · &lt; 500 KB</span></div>
+          </div>
+        </div>
+
+        <div class="zonewrap">
+          <div class="zonehead"><h4>Promo grid</h4><span class="ztag">position: promo</span><span class="zmeta">0 active</span></div>
+          <div class="bannerrow">
+            <div class="dropzone"><span class="plus">＋</span><span>Upload banner</span><span class="dim">Recommended 800 × 400 px · JPG/PNG/WebP · &lt; 300 KB</span></div>
+          </div>
+        </div>
+
+        <div class="note"><span class="ni">🖼️</span><div>Banners are <b>uploaded image files</b>, not URLs. A banner is just an image; it's non-clickable unless a destination link is deliberately added. Drag slides to reorder within a zone.</div></div>
+      </section>
+
+      <!-- ===== DEALS ===== -->
+      <section class="page" id="deals">
+        <div class="pagehead"><div><div class="pt">Deals</div><div class="ps">Every product flagged "On deal" — the Today's Deals rail. Toggle off or reorder here without hunting through the product list.</div></div></div>
+        <div class="card">
+          <table class="tbl">
+            <thead><tr><th>Product</th><th>Deal price</th><th>MRP</th><th>Discount</th><th>Label</th><th>Ends</th><th>On deal</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><div class="prodcell"><div class="pthumb">❄️</div><div><div class="pname">Frostline 1.5 Ton Inverter AC</div><div class="psub">FL-18Q3TH</div></div></div></td><td class="pricecell"><b>Rs. 52,990</b></td><td>Rs. 72,500</td><td><span class="offpct">27% OFF</span></td><td><span class="badge b-flag">Summer Sale</span></td><td style="color:var(--muted)">23 Jun</td><td><span class="toggle"></span></td><td class="rowact"><button class="mini">Edit</button></td></tr>
+              <tr><td><div class="prodcell"><div class="pthumb">💻</div><div><div class="pname">MacBook Air 13" M3</div><div class="psub">256GB · Midnight</div></div></div></td><td class="pricecell"><b>Rs. 1,42,990</b></td><td>Rs. 1,59,900</td><td><span class="offpct">11% OFF</span></td><td><span class="badge b-flag" style="color:var(--red)">no end date</span></td><td style="color:var(--red)">— not set</td><td><span class="toggle"></span></td><td class="rowact"><button class="mini">Edit</button></td></tr>
+              <tr><td><div class="prodcell"><div class="pthumb">🎧</div><div><div class="pname">Sony WH-1000XM5</div><div class="psub">Wireless ANC</div></div></div></td><td class="pricecell"><b>Rs. 38,990</b></td><td>Rs. 54,000</td><td><span class="offpct">28% OFF</span></td><td><span class="badge b-flag">Audio Fest</span></td><td style="color:var(--muted)">30 Jun</td><td><span class="toggle"></span></td><td class="rowact"><button class="mini">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note" style="margin-top:18px"><span class="ni">🏷️</span><div>A deal can carry its own price and label without touching the product's real base price, and <b>auto-expires</b> on its end date so the rail never goes stale. Rows with no end date are flagged.</div></div>
+      </section>
+
+      <!-- ===== COUPONS ===== -->
+      <section class="page" id="coupons">
+        <div class="pagehead"><div><div class="pt">Coupons</div><div class="ps">Promo codes customers enter at website checkout. Validated server-side against window, usage caps and minimum spend.</div></div><button class="btn btn-primary">＋ New coupon</button></div>
+        <div class="card">
+          <table class="tbl">
+            <thead><tr><th>Code</th><th>Type / value</th><th>Min spend</th><th>Used</th><th>Window</th><th>Active</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><span class="code">DASHAIN10</span></td><td>10% off</td><td>Rs. 5,000</td><td><span class="usebar"><i style="width:40%"></i></span>40 / 100</td><td style="color:var(--muted)">1–15 Oct</td><td><span class="toggle"></span></td><td class="rowact"><button class="mini">Edit</button><button class="mini danger">Delete</button></td></tr>
+              <tr><td><span class="code">WELCOME500</span></td><td>Rs. 500 off</td><td>Rs. 10,000</td><td><span class="usebar"><i style="width:12%"></i></span>23 / ∞</td><td style="color:var(--muted)">No expiry</td><td><span class="toggle"></span></td><td class="rowact"><button class="mini">Edit</button><button class="mini danger">Delete</button></td></tr>
+              <tr><td><span class="code">FLASH15</span></td><td>15% off</td><td>—</td><td><span class="usebar"><i style="width:100%"></i></span>50 / 50</td><td style="color:var(--red)">Expired</td><td><span class="toggle off"></span></td><td class="rowact"><button class="mini">Edit</button><button class="mini danger">Delete</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== PRODUCTS ===== -->
+      <section class="page" id="products">
+        <div class="pagehead"><div><div class="pt">Products</div><div class="ps">42 products · inline stock editing, bulk flags, duplicate</div></div><button class="btn btn-primary">＋ Add product</button></div>
+        <div class="filterbar">
+          <div class="fin">🔍<input placeholder="Search products"></div>
+          <select><option>All categories</option><option>Air Conditioners</option><option>Laptops</option></select>
+          <select><option>All flags</option><option>Bestseller</option><option>Featured</option><option>On deal</option></select>
+          <div class="spacer"></div>
+          <button class="btn btn-ghost">Bulk actions ▾</button>
+        </div>
+        <div class="card">
+          <table class="tbl">
+            <thead><tr><th style="width:30px"><input type="checkbox"></th><th>Product</th><th>Price</th><th>Stock</th><th>Flags</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox"></td><td><div class="prodcell"><div class="pthumb">❄️</div><div><div class="pname">Frostline 1.5 Ton Inverter AC</div><div class="psub">FL-18Q3TH · Air Conditioners</div></div></div></td><td class="pricecell"><b>Rs. 52,990</b><span class="strike">72,500</span></td><td><span class="stockedit"><input value="1"><span class="lowstock">low</span></span></td><td><span class="badge b-flag">deal</span></td><td><span class="badge b-paid">active</span></td><td class="rowact"><button class="mini">Edit</button><button class="mini">Duplicate</button></td></tr>
+              <tr><td><input type="checkbox"></td><td><div class="prodcell"><div class="pthumb">💻</div><div><div class="pname">MacBook Air 13" M3</div><div class="psub">256GB · Laptops</div></div></div></td><td class="pricecell"><b>Rs. 1,42,990</b><span class="strike">1,59,900</span></td><td><span class="stockedit"><input value="12"></span></td><td><span class="badge b-flag">bestseller</span></td><td><span class="badge b-paid">active</span></td><td class="rowact"><button class="mini">Edit</button><button class="mini">Duplicate</button></td></tr>
+              <tr><td><input type="checkbox"></td><td><div class="prodcell"><div class="pthumb">📺</div><div><div class="pname">Samsung 55" Crystal 4K TV</div><div class="psub">UA55CU · Televisions</div></div></div></td><td class="pricecell"><b>Rs. 68,490</b><span class="strike">94,000</span></td><td><span class="stockedit"><input value="7"></span></td><td><span class="badge b-flag">featured</span></td><td><span class="badge b-paid">active</span></td><td class="rowact"><button class="mini">Edit</button><button class="mini">Duplicate</button></td></tr>
+              <tr><td><input type="checkbox"></td><td><div class="prodcell"><div class="pthumb">🎧</div><div><div class="pname">Sony WH-1000XM5</div><div class="psub">Audio</div></div></div></td><td class="pricecell"><b>Rs. 38,990</b><span class="strike">54,000</span></td><td><span class="stockedit"><input value="4"><span class="lowstock">low</span></span></td><td><span class="badge b-flag">deal</span></td><td><span class="badge b-paid">active</span></td><td class="rowact"><button class="mini">Edit</button><button class="mini">Duplicate</button></td></tr>
+              <tr><td><input type="checkbox"></td><td><div class="prodcell"><div class="pthumb">📷</div><div><div class="pname">Canon EOS R50</div><div class="psub">18-45mm · Cameras</div></div></div></td><td class="pricecell"><b>Rs. 1,08,990</b><span class="strike">1,24,000</span></td><td><span class="stockedit"><input value="9"></span></td><td><span class="badge b-flag">new</span></td><td><span class="badge b-pending">draft</span></td><td class="rowact"><button class="mini">Edit</button><button class="mini">Duplicate</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== INVENTORY ===== -->
+      <section class="page" id="inventory">
+        <div class="pagehead"><div><div class="pt">Inventory</div><div class="ps">Website stock is an admin-maintained estimate — offline sales never hit this system, so edit it freely.</div></div></div>
+        <div class="note"><span class="ni">📊</span><div>Website orders auto-decrement stock. <b>Everything else</b> — offline sales depleting the shelf, new shipments — you correct here by hand. Treat these numbers as an estimate you keep current, not a live truth.</div></div>
+        <div class="card">
+          <table class="tbl">
+            <thead><tr><th>Product</th><th>Current stock</th><th>Low-stock threshold</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><div class="prodcell"><div class="pthumb">❄️</div><div class="pname">Frostline 1.5 Ton Inverter AC</div></div></td><td><span class="stockedit"><input value="1"></span></td><td><span class="stockedit"><input value="5"></span></td><td><span class="badge b-cancel">below threshold</span></td><td class="rowact"><button class="mini">Save</button></td></tr>
+              <tr><td><div class="prodcell"><div class="pthumb">🎧</div><div class="pname">Sony WH-1000XM5</div></div></td><td><span class="stockedit"><input value="4"></span></td><td><span class="stockedit"><input value="5"></span></td><td><span class="badge b-cancel">below threshold</span></td><td class="rowact"><button class="mini">Save</button></td></tr>
+              <tr><td><div class="prodcell"><div class="pthumb">📱</div><div class="pname">Redmi Note 14 Pro 5G</div></div></td><td><span class="stockedit"><input value="3"></span></td><td><span class="stockedit"><input value="5"></span></td><td><span class="badge b-cancel">below threshold</span></td><td class="rowact"><button class="mini">Save</button></td></tr>
+              <tr><td><div class="prodcell"><div class="pthumb">💻</div><div class="pname">MacBook Air 13" M3</div></div></td><td><span class="stockedit"><input value="12"></span></td><td><span class="stockedit"><input value="5"></span></td><td><span class="badge b-paid">in stock</span></td><td class="rowact"><button class="mini">Save</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== CATEGORIES ===== -->
+      <section class="page" id="categories">
+        <div class="pagehead"><div><div class="pt">Categories</div><div class="ps">Nestable categories with images for the storefront nav and circles.</div></div><button class="btn btn-primary">＋ Add category</button></div>
+        <div class="card">
+          <table class="tbl">
+            <thead><tr><th>Category</th><th>Image</th><th>Products</th><th>Nav order</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><div class="prodcell"><div class="pthumb">💻</div><div class="pname">Laptops</div></div></td><td><span class="badge b-paid">set</span></td><td>14</td><td>1</td><td class="rowact"><button class="mini">Edit</button></td></tr>
+              <tr><td><div class="prodcell"><div class="pthumb">❄️</div><div class="pname">Air Conditioners</div></div></td><td><span class="badge b-paid">set</span></td><td>9</td><td>2</td><td class="rowact"><button class="mini">Edit</button></td></tr>
+              <tr><td><div class="prodcell"><div class="pthumb">📱</div><div class="pname">Mobiles</div></div></td><td><span class="badge b-flag" style="color:var(--amber)">none</span></td><td>11</td><td>3</td><td class="rowact"><button class="mini">Edit</button></td></tr>
+              <tr><td><div class="prodcell"><div class="pthumb">📺</div><div class="pname">Televisions</div></div></td><td><span class="badge b-paid">set</span></td><td>8</td><td>4</td><td class="rowact"><button class="mini">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== ORDERS ===== -->
+      <section class="page" id="orders">
+        <div class="pagehead"><div><div class="pt">Orders</div><div class="ps">Website orders only · fulfilment workflow, delivery queue, internal notes</div></div></div>
+        <div class="filterbar">
+          <div class="fin">🔍<input placeholder="Search order number"></div>
+          <select><option>Any status</option><option>Pending</option><option>Paid</option><option>Packed</option><option>Out for delivery</option><option>Delivered</option></select>
+          <select><option>All orders</option><option>Delivery requests only</option><option>Paid, not shipped</option></select>
+          <select><option>Sort by date</option><option>Sort by total</option></select>
+          <div class="spacer"></div>
+          <button class="btn btn-ghost">Bulk status ▾</button>
+        </div>
+        <div class="card">
+          <table class="tbl">
+            <thead><tr><th style="width:30px"><input type="checkbox"></th><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Delivery</th><th>Date</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox"></td><td><b>#VTX-1042</b></td><td>Anil Shrestha</td><td>Rs. 52,990</td><td><span class="badge b-paid">connectIPS</span></td><td><span class="badge b-pending">Pending</span></td><td><span class="badge b-deliv">delivery</span></td><td style="color:var(--muted)">19 Jun</td><td class="rowact"><button class="mini">View</button></td></tr>
+              <tr><td><input type="checkbox"></td><td><b>#VTX-1041</b></td><td>Priya Maharjan</td><td>Rs. 38,990</td><td><span class="badge b-paid">connectIPS</span></td><td><span class="badge b-deliv">Packed</span></td><td><span class="badge b-deliv">delivery</span></td><td style="color:var(--muted)">18 Jun</td><td class="rowact"><button class="mini">View</button></td></tr>
+              <tr><td><input type="checkbox"></td><td><b>#VTX-1040</b></td><td>Rajesh K.</td><td>Rs. 1,42,990</td><td><span class="badge b-pending">COD</span></td><td><span class="badge b-deliv">Out for delivery</span></td><td><span class="badge b-deliv">delivery</span></td><td style="color:var(--muted)">17 Jun</td><td class="rowact"><button class="mini">View</button></td></tr>
+              <tr><td><input type="checkbox"></td><td><b>#VTX-1039</b></td><td>Sita Gurung</td><td>Rs. 12,490</td><td><span class="badge b-paid">connectIPS</span></td><td><span class="badge b-paid">Delivered</span></td><td style="color:var(--faint)">pickup</td><td style="color:var(--muted)">15 Jun</td><td class="rowact"><button class="mini">View</button></td></tr>
+              <tr><td><input type="checkbox"></td><td><b>#VTX-1038</b></td><td>Bikash T.</td><td>Rs. 68,490</td><td><span class="badge b-cancel">failed</span></td><td><span class="badge b-cancel">Cancelled</span></td><td style="color:var(--faint)">—</td><td style="color:var(--muted)">14 Jun</td><td class="rowact"><button class="mini">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== REVIEWS ===== -->
+      <section class="page" id="reviews">
+        <div class="pagehead"><div><div class="pt">Reviews</div><div class="ps">Moderate reviews submitted on the storefront. Only approved reviews count toward a product's rating.</div></div></div>
+        <div class="filterbar">
+          <select><option>Pending approval</option><option>Approved</option><option>Hidden</option><option>All</option></select>
+          <div class="spacer"></div>
+        </div>
+        <div class="card">
+          <table class="tbl">
+            <thead><tr><th>Product</th><th>Customer</th><th>Rating</th><th>Review</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><div class="prodcell"><div class="pthumb">❄️</div><div class="pname" style="font-size:12.5px">Frostline AC</div></div></td><td>Anil S.</td><td style="color:var(--amber)">★★★★★</td><td style="max-width:280px;color:var(--muted)">Cools fast and the electricity bill dropped. Delivery was smooth.</td><td><span class="badge b-pending">pending</span></td><td class="rowact"><button class="mini" style="color:var(--green);border-color:#bfe6d4">Approve</button><button class="mini">Hide</button><button class="mini danger">Delete</button></td></tr>
+              <tr><td><div class="prodcell"><div class="pthumb">🎧</div><div class="pname" style="font-size:12.5px">Sony XM5</div></div></td><td>Priya M.</td><td style="color:var(--amber)">★★★★☆</td><td style="max-width:280px;color:var(--muted)">Very quiet at night. Took one extra day to arrive.</td><td><span class="badge b-pending">pending</span></td><td class="rowact"><button class="mini" style="color:var(--green);border-color:#bfe6d4">Approve</button><button class="mini">Hide</button><button class="mini danger">Delete</button></td></tr>
+              <tr><td><div class="prodcell"><div class="pthumb">💻</div><div class="pname" style="font-size:12.5px">MacBook Air</div></div></td><td>Rajesh K.</td><td style="color:var(--amber)">★★★★☆</td><td style="max-width:280px;color:var(--muted)">Good value. Battery lasts all day.</td><td><span class="badge b-paid">approved</span></td><td class="rowact"><button class="mini">Hide</button><button class="mini danger">Delete</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== CUSTOMERS ===== -->
+      <section class="page" id="customers">
+        <div class="pagehead"><div><div class="pt">Customers</div><div class="ps">Website customers only — walk-in / offline customers are not recorded here.</div></div></div>
+        <div class="filterbar"><div class="fin">🔍<input placeholder="Search customers"></div><div class="spacer"></div></div>
+        <div class="card">
+          <table class="tbl">
+            <thead><tr><th>Customer</th><th>Email</th><th>Orders</th><th>Lifetime value</th><th>Joined</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><div class="prodcell"><div class="pthumb">AS</div><div class="pname">Anil Shrestha</div></div></td><td style="color:var(--muted)">anil.s@email.com</td><td>3</td><td><b>Rs. 1,04,470</b></td><td style="color:var(--muted)">Mar 2026</td><td class="rowact"><button class="mini">View</button><button class="mini danger">Block</button></td></tr>
+              <tr><td><div class="prodcell"><div class="pthumb">PM</div><div class="pname">Priya Maharjan</div></div></td><td style="color:var(--muted)">priya.m@email.com</td><td>2</td><td><b>Rs. 51,480</b></td><td style="color:var(--muted)">Apr 2026</td><td class="rowact"><button class="mini">View</button><button class="mini danger">Block</button></td></tr>
+              <tr><td><div class="prodcell"><div class="pthumb">RK</div><div class="pname">Rajesh K.</div></div></td><td style="color:var(--muted)">rajesh.k@email.com</td><td>1</td><td><b>Rs. 1,42,990</b></td><td style="color:var(--muted)">Jun 2026</td><td class="rowact"><button class="mini">View</button><button class="mini danger">Block</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== SETTINGS ===== -->
+      <section class="page" id="settings">
+        <div class="pagehead"><div><div class="pt">Settings</div><div class="ps">Store configuration, payment, tax, and staff.</div></div></div>
+        <div class="grid2b">
+          <div class="card"><div class="card-h"><h3>Store</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:14px">
+            <div><div style="font-size:12px;color:var(--muted);margin-bottom:5px">Store name</div><input class="fin" style="width:100%;border:1px solid var(--line)" value="Voltix"></div>
+            <div><div style="font-size:12px;color:var(--muted);margin-bottom:5px">Currency</div><select style="width:100%;border:1px solid var(--line);padding:9px 13px;border-radius:9px"><option>NPR (Rs.)</option></select></div>
+            <div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-weight:600">Tax / VAT</div><div style="font-size:12px;color:var(--muted)">Apply VAT to prices and orders</div></div><span class="toggle"></span></div>
+            <div><div style="font-size:12px;color:var(--muted);margin-bottom:5px">VAT rate (%)</div><input class="fin" style="width:120px;border:1px solid var(--line)" value="13"></div>
+          </div></div>
+          <div class="card"><div class="card-h"><h3>Payment — connectIPS</h3></div><div class="card-pad" style="display:flex;flex-direction:column;gap:14px">
+            <div><div style="font-size:12px;color:var(--muted);margin-bottom:5px">Merchant ID</div><input class="fin" style="width:100%;border:1px solid var(--line)" value="•••• ••• 550"></div>
+            <div><div style="font-size:12px;color:var(--muted);margin-bottom:5px">Certificate (.pfx)</div><div class="dropzone" style="width:100%;min-height:80px"><span style="font-size:13px">CREDITOR.pfx uploaded ✓</span><span class="dim">Stored as a secret · replace to update</span></div></div>
+            <div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-weight:600">Cash on delivery</div><div style="font-size:12px;color:var(--muted)">Allow COD at checkout</div></div><span class="toggle"></span></div>
+          </div></div>
+        </div>
+        <div class="card"><div class="card-h"><h3>Staff & roles</h3><span style="font-size:12px;color:var(--faint)">Single admin now · role model ready for staff later</span></div>
+          <table class="tbl">
+            <thead><tr><th>User</th><th>Role</th><th>Access</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><div class="prodcell"><div class="pthumb">ST</div><div class="pname">Sebin T.</div></div></td><td><span class="badge b-deliv">Super Admin</span></td><td style="color:var(--muted)">Full access</td><td class="rowact"><button class="mini">Edit</button></td></tr>
+              <tr><td colspan="4" style="text-align:center;color:var(--faint);padding:16px">＋ Add staff member (Staff role: edit products/stock/banners, no delete or settings)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="deferred" style="margin-top:20px"><div class="dt">Audit log</div><div class="dd">Who changed a price, flipped a flag, adjusted stock, or edited an order. Added early (even before staff roles) so there's a trail the first time something looks wrong.</div></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const titles = {dashboard:"Dashboard",banners:"Banners",deals:"Deals",coupons:"Coupons",products:"Products",inventory:"Inventory",categories:"Categories",orders:"Orders",reviews:"Reviews",customers:"Customers",settings:"Settings"};
+  document.querySelectorAll('.navitem[data-page]').forEach(item=>{
+    item.onclick=()=>{
+      const p=item.dataset.page;
+      document.querySelectorAll('.navitem').forEach(n=>n.classList.remove('active'));
+      item.classList.add('active');
+      document.querySelectorAll('.page').forEach(s=>s.classList.remove('active'));
+      document.getElementById(p).classList.add('active');
+      document.getElementById('topTitle').textContent=titles[p]||'';
+      document.querySelector('.content').scrollTo(0,0);
+    };
+  });
+  // toggle demo
+  document.querySelectorAll('.toggle').forEach(t=>t.onclick=()=>t.classList.toggle('off'));
+</script>
+</body>
+</html>
