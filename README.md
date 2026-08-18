@@ -2,7 +2,18 @@
 
 A single-merchant **electronics** store for the **Nepal market** (NPR) — customer storefront plus a permission-gated admin panel, built as one full-stack Next.js app.
 
-Not a marketplace: one seller, one catalogue.
+Not a marketplace: one seller, one catalogue. **That constraint is the point.** Most e-commerce platforms are built for teams — a merchandiser, a stock controller, a fulfilment desk — and hand a solo shop owner the coordination overhead of all three. Here there is one person doing everything between serving customers, so the admin panel is designed around that: the work that repeats daily is reachable in one click, and the things that need attention come *find you* instead of waiting to be discovered.
+
+**What that looks like in practice:**
+
+- **Stock is edited where you're already looking.** The inventory table takes a new quantity inline — type, tab out, done. No open-the-product, scroll, edit, save round-trip for the one number that changes most often. Variants edit the same way in the same table.
+- **Low stock finds you.** A live count sits in the admin sidebar on every page, computed across products *and* variants, so you learn you're about to sell out from the screen you're already on — not from a customer complaint. The dashboard shows the same alert with the actual items.
+- **The dashboard answers "what needs me today?"** Revenue and orders over 30 days each with the change against the prior 30, one "needs action" figure combining unpaid orders and delivery requests still awaiting dispatch, plus low stock and top sellers.
+- **Bulk actions for catalogue chores.** Select many products and set visibility (active / draft / out of stock) or flip Featured and Bestseller flags in one request, instead of editing them one at a time. Orders bulk-update status and fulfilment stage the same way.
+- **Duplicate a product** to list the next model in a range without re-typing shared specs.
+- **Delivery is deliberately lightweight.** Ticking delivery at checkout captures address, contact, and free-text instructions and flags the order — that's it. No courier accounts, no zone tables, no rate rules to maintain, because the offline logistics the owner already uses does the actual delivering. The admin just shows the details to hand over.
+- **No IT admin required.** Tax/VAT is a rate plus one global on/off switch in Settings, and store name, contact, and logo are editable in the panel — not values a developer has to redeploy.
+- **The seams for growth are already in.** Every action runs through a named permission rather than an `isAdmin` flag, and every admin mutation is written to an audit log. The day the shop hires staff and wants a stock-only or orders-only login, that's configuration — not a rewrite.
 
 ## Coming soon
 
@@ -62,7 +73,7 @@ Registration ([`/api/auth/register`](src/app/api/auth/register/route.ts)) always
 
 **Storefront** — homepage with banner carousel and product rails, category listing with a faceted filter sidebar (brand, price, spec attributes) and sorting, full-text + trigram search with autocomplete, product detail page (gallery, variants, grouped specs, reviews), cart, checkout with the optional delivery request, order history with re-order, reviews on purchased products, static content pages.
 
-**Admin** — dashboard with revenue/orders charts and low-stock and pending-order alerts, product CRUD with images/specs/variants/bulk actions, categories, brands, spec attributes, inventory with inline stock editing, orders with filters, fulfilment stages and printable invoices, customers with block/suspend, coupons and deals, banners and static pages, review moderation, store/tax settings.
+**Admin** — the full surface behind the workflow described above: dashboard, product CRUD with images/specs/variants, categories, brands, spec attributes, inventory, orders with filters and printable invoices, customers with block/suspend, coupons and deals, banners and static pages, review moderation, store/tax settings.
 
 **Not built yet** — connectIPS payment integration (step 11; needs UAT credentials from NCHL, so it was deliberately left last — the `Payment` model exists but no real payment records flow through it) and the full CSV product import (stub only).
 
