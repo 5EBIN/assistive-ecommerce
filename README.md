@@ -1,32 +1,104 @@
-# Electronics E-Commerce Store (Nepal)
+# Assistive E-Commerce
 
-A single-merchant electronics storefront and admin panel for the Nepal market (NPR), built with Next.js (App Router), TypeScript, Tailwind CSS, Prisma + PostgreSQL (Supabase), Supabase Auth/Storage, and connectIPS payments.
+A single-merchant **electronics** store for the **Nepal market** (NPR) — customer storefront plus a permission-gated admin panel, built as one full-stack Next.js app.
 
-See [CLAUDE.md](CLAUDE.md) for the full project context, scope, and conventions.
-
-## Getting Started
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-Copy `.env.local.example` to `.env.local` and fill in the Supabase / database / connectIPS values first.
-
-### Database
-
-```bash
-npm run db:migrate     # prisma migrate dev
-```
-
-Schema changes go through migrations, not `db push`.
+Not a marketplace: one seller, one catalogue.
 
 ## Coming soon
 
-- **Built-in chat integration** — an assistant embedded in the app that understands both the admin and customer sides: it knows the catalogue, orders, and store settings, is aware of every page route so it can navigate you straight there, and can walk a customer all the way through buying a product.
+- **Built-in chat integration** — an assistant embedded in the app that understands both the admin and customer sides: it knows the catalogue, orders, and store settings, is aware of every page route so it can take you straight there, and can walk a customer all the way through buying a product.
 
-## Deploy
+## Stack
 
-Targets a Node runtime (Vercel Node, not Edge) — connectIPS signing requires Node's `crypto` and the merchant `.pfx` certificate.
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router) — UI and API in one app |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS |
+| ORM / DB | Prisma + PostgreSQL (Supabase) |
+| Auth | Supabase Auth (`@supabase/ssr`, cookie sessions) |
+| Images | Supabase Storage (`product-images`, `banner-images` buckets) |
+| Validation | zod, server-side on every mutation |
+| Payments | connectIPS (NCHL) — **not yet integrated**, see below |
+
+Backend logic lives in Route Handlers under [src/app/api/](src/app/api/); there is no separate server.
+
+## Getting started
+
+```bash
+npm install
+cp .env.local.example .env.local   # then fill in the values
+npm run db:migrate                 # apply migrations
+npm run db:seed                    # roles, permissions, settings, demo catalogue
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Admin panel is at `/admin`.
+
+### Environment
+
+See [.env.local.example](.env.local.example). You need a Supabase project (or a local Supabase stack) for the database, auth, and storage:
+
+- `DATABASE_URL` (pooled) and `DIRECT_URL` (direct, for migrations)
+- `SHADOW_DATABASE_URL` — a **persistent** `prisma_shadow` database; see the migrations note below
+- `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+
+### Scripts
+
+| Script | Does |
+|---|---|
+| `npm run dev` / `build` / `start` | Next.js dev server / production build / serve |
+| `npm run lint` | ESLint |
+| `npm run db:migrate` | `prisma migrate dev` — the way schema changes are made |
+| `npm run db:migrate:deploy` | Apply migrations in production |
+| `npm run db:seed` | Seed roles/permissions/settings/catalogue (idempotent upserts) |
+| `npm run db:generate` | Regenerate the Prisma client |
+
+### Making yourself an admin
+
+Registration ([`/api/auth/register`](src/app/api/auth/register/route.ts)) always assigns the **Customer** role. The seed creates a **Super Admin** role holding all 20 permission keys. To get into `/admin`, point your `User.roleId` at that role once, directly in the database.
+
+## What's built
+
+**Storefront** — homepage with banner carousel and product rails, category listing with a faceted filter sidebar (brand, price, spec attributes) and sorting, full-text + trigram search with autocomplete, product detail page (gallery, variants, grouped specs, reviews), cart, checkout with the optional delivery request, order history with re-order, reviews on purchased products, static content pages.
+
+**Admin** — dashboard with revenue/orders charts and low-stock and pending-order alerts, product CRUD with images/specs/variants/bulk actions, categories, brands, spec attributes, inventory with inline stock editing, orders with filters, fulfilment stages and printable invoices, customers with block/suspend, coupons and deals, banners and static pages, review moderation, store/tax settings.
+
+**Not built yet** — connectIPS payment integration (step 11; needs UAT credentials from NCHL, so it was deliberately left last — the `Payment` model exists but no real payment records flow through it) and the full CSV product import (stub only).
+
+## Architecture notes
+
+- **Permissions, not an `isAdmin` flag.** `User → Role → RolePermission → Permission`. Every admin page checks [`can(user, key)`](src/lib/permissions.ts) and every admin route handler calls [`requirePermission(key)`](src/lib/requirePermission.ts). One role ships today (Super Admin); adding staff roles later needs no structural change.
+- **Audit log.** Admin mutations write an `AdminAuditLog` row (actor, action, entity, timestamp) via [src/lib/auditLog.ts](src/lib/auditLog.ts), so nothing is retroactively unaudited.
+- **Money is integers.** NPR stored as whole rupees, formatted only for display ([src/lib/format.ts](src/lib/format.ts)).
+- **Tax is a switch.** `tax_enabled` / `tax_rate` live in `Setting` rows; turning the toggle off removes the VAT line everywhere.
+- **Server Components by default**; Client Components only where interaction requires them.
+- **Auth session refresh** runs in [src/proxy.ts](src/proxy.ts) across all non-static routes.
+
+## Database & migrations
+
+Schema changes go through `prisma migrate dev` — **never** `db push`. The project is baselined on real migration history (`prisma/migrations/0_init`) so it can deploy with `prisma migrate deploy`.
+
+Two things to know:
+
+1. Some DB objects are invisible to `schema.prisma` — Postgres extensions, and the full-text search trigger functions in `20260619023314_search_triggers`. Always generate migrations with `--create-only` and read the SQL before applying, so an auto-generated diff never silently drops one. The three GIN indexes (`brands_trgm_idx`, `products_trgm_idx`, `products_search_idx`) *are* declared in the schema for exactly this reason; if a migration wants to `DROP` one, the annotation has drifted — fix it rather than deleting the line.
+2. `SHADOW_DATABASE_URL` must point at a persistent `prisma_shadow` database (`CREATE DATABASE prisma_shadow;` once). Supabase's always-connected internal services can block the `DROP DATABASE` Prisma issues against a transient shadow DB and hang the migration on an advisory lock.
+
+## Deployment
+
+Targets a **Node runtime** (Vercel Node, not Edge) — connectIPS token signing needs Node's `crypto` and the merchant `.pfx` certificate, loaded from an env var rather than a file path on serverless. Credentials and the certificate are secrets and are never committed.
+
+## Repo layout
+
+```
+src/app/(storefront)/   customer-facing pages
+src/app/admin/          admin panel (permission-gated)
+src/app/api/            route handlers — the backend
+src/components/         storefront/ and admin/ UI
+src/lib/                auth, permissions, prisma, pricing, search, settings, validation
+prisma/                 schema.prisma, migrations, seed.ts
+supabase/               Supabase-side config Prisma doesn't own (storage policies, email templates)
+docs/                   static HTML mockups — the visual reference for storefront and admin
+```
+
+Further project context, scope decisions, and conventions live in [CLAUDE.md](CLAUDE.md).
